@@ -1,0 +1,9 @@
+{
+  "name": "双人指尖对决 · Duo Sparks 3D",
+  "short_name": "指尖对决",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050912",
+  "theme_color": "#070d1a"
+}

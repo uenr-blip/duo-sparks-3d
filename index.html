@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#050912" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <title>双人指尖对决 · Duo Sparks 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-DaroYG2k.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-n0cezxFk.css">
+</head>
+<body style="background-image:linear-gradient(rgba(3,7,14,0.44),rgba(3,7,14,0.66)),url('./ui/sky_xianxia_abyss.jpg');background-size:cover;background-position:center;">
+  <div id="game-shell">
+    <canvas id="gl-canvas"></canvas>
+
+    <!-- In-Game Split Scoreboards (P2 upside down at top, P1 upright at bottom) -->
+    <div id="hud-p2" class="player-hud top hidden">
+      <div class="p-badge p2">赤霄 · P2</div>
+      <div id="score-p2" class="p-score">0</div>
+      <div id="tip-p2" class="p-tip"></div>
+    </div>
+
+    <div id="hud-mid" class="mid-controls hidden">
+      <button id="btn-home" class="mid-btn" title="返回大厅">⌂</button>
+      <div id="lbl-mode-pill" class="mode-pill">太极灵球</div>
+      <button id="btn-game-guide" class="mid-btn" title="对决秘笈">笈</button>
+      <button id="btn-theme-cycle" class="mid-btn" title="切换仙境">景</button>
+      <button id="btn-sound" class="mid-btn" title="音效">律</button>
+    </div>
+
+    <div id="hud-p1" class="player-hud bottom hidden">
+      <div class="p-badge p1">青莲 · P1</div>
+      <div id="score-p1" class="p-score">0</div>
+      <div id="tip-p1" class="p-tip"></div>
+    </div>
+
+    <!-- Center Dramatic Callout -->
+    <div id="center-banner" class="hidden"></div>
+
+    <!-- Iaijutsu / Tug Tap Zones -->
+    <div id="tap-zone-p2" class="tap-zone top hidden"><span>赤霄 · 轻触出招</span></div>
+    <div id="tap-zone-p1" class="tap-zone bottom hidden"><span>青莲 · 轻触出招</span></div>
+
+    <!-- Airy Minimalist Lobby Overlay (Center 3D Scene Completely Open!) -->
+    <div id="lobby-overlay" class="overlay">
+      <div class="lobby-top">
+        <div class="lobby-corner-bar">
+          <div id="lobby-record" class="mini-stat">★0/24</div>
+          <div class="corner-btns">
+            <button id="btn-opp-cycle" class="pill-toggle">同屏 2P</button>
+            <button id="btn-lobby-theme" class="pill-toggle">太极墨玉</button>
+            <button id="btn-lobby-guide" class="pill-toggle icon-pill" title="对决秘笈">笈</button>
+            <button id="btn-lobby-lang" class="pill-toggle icon-pill" title="中/EN">EN</button>
+          </div>
+        </div>
+        <img src="./ui/g02_title_logo.png" class="lobby-logo" alt="双人指尖对决" />
+      </div>
+
+      <div class="lobby-bottom">
+        <!-- 4 Compact Icon-First Painted Medallions (1 Horizontal Row, Zero Subtitles!) -->
+        <div class="mode-strip" id="mode-grid">
+          <button class="mode-med active" data-mode="hockey">
+            <img src="./ui/mode_hockey.png" alt="太极灵球" />
+            <span>太极灵球</span>
+          </button>
+          <button class="mode-med" data-mode="volley">
+            <img src="./ui/mode_volley.png" alt="飞剑互轰" />
+            <span>飞剑互轰</span>
+          </button>
+          <button class="mode-med" data-mode="iaijutsu">
+            <img src="./ui/mode_iaijutsu.png" alt="居合抢拍" />
+            <span>居合抢拍</span>
+          </button>
+          <button class="mode-med" data-mode="tug">
+            <img src="./ui/mode_tug.png" alt="灵力对波" />
+            <span>灵力对波</span>
+          </button>
+        </div>
+
+        <button id="btn-start" class="cta-brush" style="background-image:url('./ui/g02_cta_red.png')">开 启 对 决</button>
+        <div class="sub-links">
+          <button id="btn-campaign" class="quiet-link">⚔ 仙道闯关</button>
+          <span class="dot-sep">·</span>
+          <button id="btn-cup" class="quiet-link">🏆 擂台赛</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8-Stage Xianxia Campaign Modal -->
+    <div id="campaign-overlay" class="overlay hidden">
+      <div class="win-card" style="max-width:415px;padding:18px 16px;">
+        <div class="camp-head">
+          <div class="win-title" style="font-size:30px;">⚔ 仙道闯关 · 八重试炼</div>
+          <div id="camp-stars-pill" class="record-pill">★ 0 / 24</div>
+        </div>
+        <div id="camp-list" class="camp-list"></div>
+        <button id="btn-camp-close" class="cta-cup" style="width:100%;margin-top:6px;">返回大厅</button>
+      </div>
+    </div>
+
+    <!-- Duel Codex / Strategy Guide Modal (对决秘笈) -->
+    <div id="guide-overlay" class="overlay hidden">
+      <div class="win-card" style="max-width:415px;padding:18px 16px;">
+        <div class="camp-head">
+          <div id="guide-title" class="win-title" style="font-size:28px;">📜 对决秘笈 · 破局心法</div>
+        </div>
+        <div id="guide-body" class="camp-list guide-body"></div>
+        <button id="btn-guide-close" class="cta-cup" style="width:100%;margin-top:6px;">明白了</button>
+      </div>
+    </div>
+
+    <!-- Victory Overlay -->
+    <div id="win-overlay" class="overlay hidden">
+      <div class="win-card">
+        <div id="win-kicker" class="win-kicker">胜 负 已 分</div>
+        <div id="win-title" class="win-title">青莲 · P1 获胜！</div>
+        <div id="win-sub" class="win-sub"></div>
+        <button id="btn-rematch" class="cta-brush small" style="background-image:url('./ui/g02_cta_red.png')">再 战 一 局</button>
+        <button id="btn-win-lobby" class="cta-cup" style="width:220px;">返回仙道大厅</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
